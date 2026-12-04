@@ -121,14 +121,21 @@ def render(directory, output):
         if "<!-- monitored-update -->" in content:
             content = content.replace("<!-- monitored-update -->", monitored_update(path, about_paths))
         heading = page["heading"]
+        destination = output / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        favicon = ""
+        if icon := page.get("favicon"):
+            if Path(icon).name != icon or not icon.endswith(".svg"):
+                raise ValueError(f"invalid favicon filename: {icon}")
+            destination.with_name(icon).write_bytes((PAGES / icon).read_bytes())
+            favicon = f'  <link rel="icon" href="{escape(icon)}" type="image/svg+xml">\n'
         html = template.substitute(
             title=escape(page.get("title", heading)),
             heading=escape(heading),
             description=escape(page.get("description", heading)),
+            favicon=favicon,
             content="\n".join("    " + line if line else "" for line in content.splitlines()),
         )
-        destination = output / path
-        destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(html, encoding="utf-8", newline="\n")
     return len(pages)
 

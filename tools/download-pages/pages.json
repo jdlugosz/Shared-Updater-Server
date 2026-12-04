@@ -360,5 +360,16 @@
       "  <li>When Setup finishes, return to your app’s About window and choose <strong>Check now</strong>.</li>",
       "</ol>"
     ]
+  },
+  "shared-updater/help/index.html": {
+    "heading": "Shared Updater Client help",
+    "description": "Report a problem with Shared Updater Client or contact the maintainer.",
+    "favicon": "updater-icon.svg",
+    "body": [
+      "<p>For a problem with checking for updates, downloading a package, or opening Setup, use the <a href=\"https://github.com/jdlugosz/Shared-Updater-Client/issues\">Shared Updater Client issue tracker</a>.</p>",
+      "<p>For a problem with Launcher itself, use the <a href=\"https://github.com/jdlugosz/Launcher/issues\">Launcher issue tracker</a>.</p>",
+      "<p>To contact the maintainer by email, write to <a href=\"mailto:Updater@Dlugosz.com\">Updater@Dlugosz.com</a>.</p>",
+      "<p><a href=\"/downloads/shared-updater/\">Shared Updater Client downloads</a></p>"
+    ]
   }
 }
