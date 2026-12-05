@@ -1,5 +1,5 @@
-// Shared Updater Server - include/updater/uri.hpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Text and binary utilities) - include/updater/uri.hpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #pragma once
 #include <string_view>

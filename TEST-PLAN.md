@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (documentation) - TEST-PLAN.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Shared Updater Server test plan
 
 This reference covers unit, component, and integration checks. The tests use

@@ -1,3 +1,6 @@
+<!-- Shared Updater Server - README.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Shared Updater Server
 
 See the [license](LICENCE) for source inspection and companion use.

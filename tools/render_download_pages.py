@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Shared Updater Server - see LICENCE.
+# Shared Updater Server (download pages) - tools/render_download_pages.py
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 """Render the public download information pages for a validated catalog snapshot."""
 

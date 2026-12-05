@@ -1,5 +1,5 @@
-// Shared Updater Server - src/json.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Text and binary utilities) - src/json.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/json.hpp"
 

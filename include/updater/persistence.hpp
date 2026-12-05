@@ -1,5 +1,5 @@
-// Shared Updater Server - include/updater/persistence.hpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Persistence) - include/updater/persistence.hpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #pragma once
 

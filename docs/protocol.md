@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (HTTP and Atom) - docs/protocol.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Shared Updater HTTPS and Atom protocol
 
 The update host serves two things over HTTPS. It proxies check-ins to the Shared Updater Server, and it serves the versioned packages linked from the Atom feed. The Windows updater selects and verifies downloads locally. An application and its installer integrate with the updater through the Windows client contract in the [Shared Updater Client integration guide](https://github.com/jdlugosz/Shared-Updater-Client/blob/main/INTEGRATION.md).

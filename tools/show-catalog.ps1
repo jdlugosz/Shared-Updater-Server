@@ -1,6 +1,6 @@
 #Requires -Version 7.0
-# Shared Updater Server - tools/show-catalog.ps1
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (operator tools) - tools/show-catalog.ps1
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 [CmdletBinding()]
 param(

@@ -1,5 +1,5 @@
-// Shared Updater Server - include/updater/worker.hpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Request processing) - include/updater/worker.hpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #pragma once
 

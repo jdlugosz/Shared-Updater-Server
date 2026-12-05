@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (Catalog) - docs/catalog.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Catalog inputs and publication
 
 The daemon assembles a read-only catalog from TOML fragments. It validates the

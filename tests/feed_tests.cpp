@@ -1,5 +1,5 @@
-// Shared Updater Server - tests/feed_tests.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (testing) - tests/feed_tests.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/atom.hpp"
 #include "updater/xml.hpp"

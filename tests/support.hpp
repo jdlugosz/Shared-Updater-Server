@@ -1,5 +1,5 @@
-// Shared Updater Server - tests/support.hpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (testing) - tests/support.hpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #pragma once
 

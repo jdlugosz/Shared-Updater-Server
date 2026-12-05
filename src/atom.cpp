@@ -1,5 +1,5 @@
-// Shared Updater Server - src/atom.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Atom) - src/atom.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/atom.hpp"
 #include "updater/uri.hpp"

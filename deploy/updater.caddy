@@ -1,5 +1,5 @@
-# Shared Updater Server - deploy/updater.caddy
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (deployment) - deploy/updater.caddy
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 # Merge the following logger definitions into the existing global options.
 {

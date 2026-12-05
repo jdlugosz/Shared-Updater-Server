@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (Persistence) - DATABASE.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Census database design
 
 This is the implemented SQLite schema for the [server design](DESIGN.md).

@@ -1,5 +1,5 @@
 // Shared Updater Server - src/main.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/build_info.hpp"
 #include "updater/service.hpp"

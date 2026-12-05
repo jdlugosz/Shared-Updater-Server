@@ -1,5 +1,5 @@
-// Shared Updater Server - tests/worker_tests.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (testing) - tests/worker_tests.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/worker.hpp"
 #include "support.hpp"

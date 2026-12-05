@@ -1,5 +1,5 @@
-# Shared Updater Server - cmake/GenerateBuildInfo.cmake
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (build) - cmake/GenerateBuildInfo.cmake
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 cmake_minimum_required(VERSION 3.30)
 

@@ -1,5 +1,5 @@
-# Shared Updater Server - examples/server.toml
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (examples) - examples/server.toml
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 listen = "127.0.0.1:8080"
 catalog_dir = "catalog"

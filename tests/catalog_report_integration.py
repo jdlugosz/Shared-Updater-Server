@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Shared Updater Server - tests/catalog_report_integration.py
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (testing) - tests/catalog_report_integration.py
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 """Check the catalog viewer against a private, synthetic published slot."""
 

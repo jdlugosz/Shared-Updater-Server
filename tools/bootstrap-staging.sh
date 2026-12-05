@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Shared Updater Server - tools/bootstrap-staging.sh
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (deployment) - tools/bootstrap-staging.sh
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 set -euo pipefail
 

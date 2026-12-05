@@ -1,3 +1,6 @@
+# Shared Updater Server - .gitignore
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+
 /out/
 /CMakeUserPresets.json
 /.vscode/c_cpp_properties.json

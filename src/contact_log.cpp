@@ -1,5 +1,5 @@
-// Shared Updater Server - src/contact_log.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Persistence) - src/contact_log.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/persistence.hpp"
 

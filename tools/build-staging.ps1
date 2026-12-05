@@ -1,5 +1,5 @@
-# Shared Updater Server - tools/build-staging.ps1
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# Shared Updater Server (deployment) - tools/build-staging.ps1
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 [CmdletBinding()]
 param(

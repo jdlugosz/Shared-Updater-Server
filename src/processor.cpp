@@ -1,5 +1,5 @@
-// Shared Updater Server - src/processor.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Request processing) - src/processor.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/processor.hpp"
 

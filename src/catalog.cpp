@@ -1,5 +1,5 @@
-// Shared Updater Server - src/catalog.cpp
-// <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+// Shared Updater Server (Catalog) - src/catalog.cpp
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 #include "updater/catalog.hpp"
 #include "updater/identifier.hpp"

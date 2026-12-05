@@ -1,5 +1,5 @@
 # Shared Updater Server - CMakeLists.txt
-# <Oort.dlugosz.enterprises/john/Shared-Updater-Server> - see LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
 
 cmake_minimum_required(VERSION 3.30)
 project(SharedUpdaterServer VERSION 0.1.0 LANGUAGES CXX)

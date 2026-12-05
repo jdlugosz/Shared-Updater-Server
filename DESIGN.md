@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (documentation) - DESIGN.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Shared Updater Server design
 
 Design reference for the Ubuntu daemon. The primary HTTPS server serves the

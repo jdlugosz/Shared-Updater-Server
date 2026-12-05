@@ -1,3 +1,6 @@
+<!-- Shared Updater Server (Request processing) - REQUEST-PIPELINE.md
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+
 # Request pipeline and worker design
 
 Implementation and review reference for November 5, 2026. This specifies the implemented handoff from concurrent Caddy connections to one processing worker, the return path, and the interfaces used by tests. See the [server design](DESIGN.md), [census database](DATABASE.md), and [test plan](TEST-PLAN.md).
