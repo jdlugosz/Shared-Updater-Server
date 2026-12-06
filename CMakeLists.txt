@@ -2,7 +2,7 @@
 # <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 cmake_minimum_required(VERSION 3.30)
-project(SharedUpdaterServer VERSION 0.1.0 LANGUAGES CXX)
+project(SharedUpdaterServer VERSION 1.0.1 LANGUAGES CXX)
 
 set(UPDATER_SANITIZER "none" CACHE STRING "none, address, or thread")
 set(UPDATER_BUILD_VARIANT "normal" CACHE STRING "Build label, such as profile or special")
