@@ -1,5 +1,5 @@
 <!-- Shared Updater Server (HTTP and Atom) - docs/protocol.md
-     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE. -->
 
 # Shared Updater HTTPS and Atom protocol
 

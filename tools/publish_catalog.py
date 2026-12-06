@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Shared Updater Server (Catalog) - tools/publish_catalog.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Publish one committed flat TOML catalog through two reusable slots."""
 import argparse

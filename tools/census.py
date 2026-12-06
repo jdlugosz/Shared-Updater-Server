@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Shared Updater Server (operator tools) - tools/census.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Consistent census backups and reports from a private local snapshot."""
 import argparse

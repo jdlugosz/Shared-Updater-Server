@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Shared Updater Server (testing) - tests/systemd_integration.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Root-only, isolated service acceptance on VPS Local; never modifies the live Caddy service."""
 import argparse

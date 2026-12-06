@@ -1,5 +1,5 @@
 <!-- Shared Updater Server (Request processing) - REQUEST-PIPELINE.md
-     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE. -->
 
 # Request pipeline and worker design
 

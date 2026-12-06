@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Shared Updater Server (testing) - tests/operator_integration.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Exercise operator tools against the real daemon and private synthetic state."""
 import argparse

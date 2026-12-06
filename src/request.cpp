@@ -1,5 +1,5 @@
 // Shared Updater Server (HTTP) - src/request.cpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #include "updater/request.hpp"
 #include "updater/identifier.hpp"

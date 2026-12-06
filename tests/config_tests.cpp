@@ -1,5 +1,5 @@
 // Shared Updater Server (testing) - tests/config_tests.cpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #include "updater/config.hpp"
 #include "updater/json.hpp"

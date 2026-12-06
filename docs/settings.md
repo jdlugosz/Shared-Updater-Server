@@ -1,5 +1,5 @@
 <!-- Shared Updater Server (documentation) - docs/settings.md
-     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE. -->
 
 # Daemon settings and recorded data
 

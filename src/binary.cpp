@@ -1,5 +1,5 @@
 // Shared Updater Server (Text and binary utilities) - src/binary.cpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #include "updater/binary.hpp"
 

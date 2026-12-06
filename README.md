@@ -1,9 +1,9 @@
 <!-- Shared Updater Server - README.md
-     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE. -->
 
 # Shared Updater Server
 
-See the [license](LICENCE) for source inspection and companion use.
+See the [license](LICENSE) for source inspection and companion use.
 
 Shared Updater Server is an Ubuntu daemon that reads a TOML catalog and returns
 an Atom feed of available packages for an application suite. The

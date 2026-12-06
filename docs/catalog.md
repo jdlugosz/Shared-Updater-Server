@@ -1,5 +1,5 @@
 <!-- Shared Updater Server (Catalog) - docs/catalog.md
-     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE. -->
+     <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE. -->
 
 # Catalog inputs and publication
 

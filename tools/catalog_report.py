@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Shared Updater Server (operator tools) - tools/catalog_report.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Read the active publication and write a standalone operator report to stdout."""
 

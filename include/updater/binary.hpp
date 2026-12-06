@@ -1,5 +1,5 @@
 // Shared Updater Server (Text and binary utilities) - include/updater/binary.hpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #pragma once
 

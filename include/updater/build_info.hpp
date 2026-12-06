@@ -1,5 +1,5 @@
 // Shared Updater Server (build) - include/updater/build_info.hpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #pragma once
 

@@ -1,5 +1,5 @@
 # Shared Updater Server (testing) - tests/version_integration.py
-# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+# <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 """Check executable provenance and release eligibility in a temporary Git repository."""
 

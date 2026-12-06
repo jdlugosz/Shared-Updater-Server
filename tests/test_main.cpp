@@ -1,5 +1,5 @@
 // Shared Updater Server (testing) - tests/test_main.cpp
-// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENCE.
+// <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #include <catch2/catch_test_macros.hpp>
 #include <sqlite3.h>
