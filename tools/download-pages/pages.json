@@ -453,6 +453,18 @@
       "<p><a href=\"../\">Shared Updater Client information</a></p>"
     ]
   },
+  "shared-updater/1.0.31-prerelease/index.html": {
+    "heading": "Shared Updater Client 1.0.31",
+    "release_notes": [
+      "<p>Revealing Updater Client packages selects the relevant version and scrolls to the Updater Client heading. If the list is too short to place the heading at the top, it scrolls as far as it can.</p>"
+    ],
+    "body": [
+      "<p>Signed Windows x64 development build.</p>",
+      "<!-- release-notes -->",
+      "<p><a href=\"SharedUpdaterClient-Setup-1.0.31-win-x64.exe\">Download Shared Updater Client Setup</a></p>",
+      "<p><a href=\"../\">Shared Updater Client information</a></p>"
+    ]
+  },
   "shared-updater/index.html": {
     "heading": "Shared Updater Client",
     "title": "Shared Updater Client | Długosz",
