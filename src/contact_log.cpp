@@ -2,6 +2,7 @@
 // <github.com/jdlugosz/Shared-Updater-Server> - © 2026 John Długosz. See LICENSE.
 
 #include "updater/persistence.hpp"
+#include "updater/identifier.hpp"
 
 #include <cerrno>
 #include <fcntl.h>
@@ -62,13 +63,10 @@ Result<void> check_file(int directory, const char* name, std::ptrdiff_t limit, b
 
 Result<std::string> contact_line(const CheckRequest& request, WallTime observed_at)
 {
-    const auto id = uuid_string(request.installation_id);
-    const auto target = std::format("/updchk/{}/{}", id, request.suite);
-    const auto validated = parse_check_target(target);
-    if (!validated || validated->suite != request.suite || observed_at.time_since_epoch().count() < 0)
+    if (!valid_catalog_identifier(request.suite, true) || observed_at.time_since_epoch().count() < 0)
         return std::unexpected("invalid contact");
     return std::format(R"({{"at":"{:%FT%TZ}","id":"{}","suite":"{}"}})" "\n",
-                       observed_at, id, request.suite);
+                       observed_at, uuid_string(request.installation_id), request.suite);
 }
 
 struct RollingContactLog::Impl {

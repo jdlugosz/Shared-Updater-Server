@@ -63,8 +63,15 @@ def fetch(port, target, method="GET", body=None, headers=None, context=None):
         connection.close()
 
 
-def request(port, identity=ID, suite="Launcher", **kwargs):
-    return fetch(port, f"/updchk/{identity}/{suite}", **kwargs)
+def check_target(identity=ID, suite="Launcher", publisher="dlugosz"):
+    route = f"/updchk/{identity}"
+    if publisher is not None:
+        route += f"/{publisher}"
+    return f"{route}/{suite}"
+
+
+def request(port, identity=ID, suite="Launcher", *, publisher="dlugosz", **kwargs):
+    return fetch(port, check_target(identity, suite, publisher), **kwargs)
 
 
 def parsed(data):
@@ -215,6 +222,17 @@ build = "{build}"
         return result
 
 
+def verify_rejected_publishers(fixture, port, **kwargs):
+    contacts = fixture.contacts()
+    with fixture.database() as database:
+        census = list(database.iterdump())
+    for publisher, status in ((None, 400), ("", 400), ("1dlugosz", 400), ("Sam", 404)):
+        assert request(port, publisher=publisher, **kwargs)[0] == status, publisher
+    assert fixture.contacts() == contacts
+    with fixture.database() as database:
+        assert list(database.iterdump()) == census
+
+
 def offline_and_http(root, binary):
     fixture = Fixture(root / "http", binary, times="reload_ms = 50", platforms=PLATFORMS)
     try:
@@ -234,7 +252,7 @@ def offline_and_http(root, binary):
         assert parsed(body).findtext(UPD + "revision") == "initial"
         assert feed_platforms(body) == list(PLATFORMS)
         status, headers, body = fetch(
-            fixture.port, f"/updchk/{ID}/Launcher?platform=windows-x64-avx2&platform=windows-x64")
+            fixture.port, f"{check_target(publisher='DluGosz')}?platform=windows-x64-avx2&platform=windows-x64")
         assert status == 200 and headers["Cache-Control"] == "no-store"
         assert feed_platforms(body) == ["any", "windows-x64", "windows-x64-avx2"]
         contact = fixture.contacts()[-1]
@@ -242,12 +260,13 @@ def offline_and_http(root, binary):
         assert request(fixture.port, suite="Other")[0] == 200
         for _ in range(2):
             assert request(fixture.port, NIL)[0] == 200
+        verify_rejected_publishers(fixture, fixture.port)
         before = len(fixture.contacts())
         for identity, suite, code in (("bad", "Launcher", 400), (NIL, "missing", 404),
                                        (NIL, "1bad", 400), (NIL, "Launcher/extra", 400)):
             assert request(fixture.port, identity, suite)[0] == code
-        assert fetch(fixture.port, f"/updchk/{ID}/Launcher?x=1")[0] == 400
-        assert fetch(fixture.port, f"/updchk/{ID}/Launcher?platform=")[0] == 400
+        assert fetch(fixture.port, f"{check_target()}?x=1")[0] == 400
+        assert fetch(fixture.port, f"{check_target()}?platform=")[0] == 400
         assert fetch(fixture.port, "/elsewhere")[0] == 404
         assert request(fixture.port, method="POST")[0] == 405
         assert request(fixture.port, method="HEAD")[2] == b""
@@ -292,7 +311,7 @@ def offline_and_http(root, binary):
             client.sendall(b"GET /")
             assert client.recv(1) == b""
         with socket.create_connection(("127.0.0.1", fixture.port), timeout=2) as client:
-            client.sendall(f"HEAD /updchk/{ID}/Launcher HTTP/1.1\r\nHost: localhost\r\n\r\n".encode())
+            client.sendall(f"HEAD {check_target()} HTTP/1.1\r\nHost: localhost\r\n\r\n".encode())
             response = b""
             while chunk := client.recv(8192):
                 response += chunk
@@ -334,7 +353,7 @@ def bounded_queue(root, binary):
         database.execute("BEGIN IMMEDIATE")
         reset_id = str(uuid.uuid4())
         client = socket.create_connection(("127.0.0.1", fixture.port), timeout=2)
-        client.sendall(f"GET /updchk/{reset_id}/Launcher HTTP/1.1\r\nHost: localhost\r\n\r\n".encode())
+        client.sendall(f"GET {check_target(reset_id)} HTTP/1.1\r\nHost: localhost\r\n\r\n".encode())
         wait_for(lambda: fixture.health()["phase"] == "persisting", "second blocked write")
         client.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
         client.close()
@@ -444,10 +463,11 @@ https://127.0.0.1:{port} {{
                 raise AssertionError("mismatched artifact checksum was accepted")
             except ValueError:
                 pass
-        selected = f"/updchk/{ID}/Launcher?platform=windows-x64"
+        selected = f"{check_target(publisher='Dlugosz')}?platform=windows-x64"
         status, _, body = fetch(port, selected, context=context)
         assert status == 200 and feed_platforms(body) == ["any", "windows-x64"]
         assert request(port, NIL, context=context)[0] == 200
+        verify_rejected_publishers(fixture, port, context=context)
         assert fetch(port, "/healthz", context=context)[0] == 404
         identities = [str(uuid.uuid4()) for _ in range(8)]
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:

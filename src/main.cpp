@@ -63,7 +63,7 @@ int main(int argc, char** argv)
             return 0;
         }
         if (feed_mode) {
-            auto request = parse_check_target(std::format("/updchk/{}/{}", id, suite));
+            auto request = parse_check_target(std::format("/updchk/{}/{}/{}", id, check_publisher, suite));
             if (!request) throw std::runtime_error("invalid feed request");
             auto feed = render_feed(**catalog, *request, config->feed);
             if (!feed) throw std::runtime_error(feed.error());

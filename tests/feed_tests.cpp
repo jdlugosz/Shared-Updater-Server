@@ -78,26 +78,40 @@ TEST_CASE("UUIDs and digests use opaque bytes and canonical hexadecimal text", "
     REQUIRE_FALSE(parse_sha256(std::string(63, '0')));
 }
 
-TEST_CASE("Route parsing normalizes suites and validates the exact two segments", "[request]")
+TEST_CASE("Check routes require the supported publisher and normalize identifiers", "[request]")
 {
-    const auto request = parse_check_target("/updchk/12345678-1234-4234-8234-1234567890AB/Launcher");
+    const auto request = parse_check_target("/updchk/12345678-1234-4234-8234-1234567890AB/DluGosz/Launcher");
     REQUIRE(request);
     REQUIRE(request->suite == "launcher");
     REQUIRE(request->platforms.empty());
     REQUIRE(uuid_string(request->installation_id).ends_with("90ab"));
-    REQUIRE(parse_check_target("/updchk/00000000-0000-0000-0000-000000000000/Launcher"));
-    for (const auto target : {"/updchk/", "/updchk/bad/launcher",
-        "/updchk/00000000-0000-0000-0000-000000000000/1suite",
-        "/updchk/00000000-0000-0000-0000-000000000000/launcher/",
-        "/updchk/00000000-0000-0000-0000-000000000000/launcher?track=beta",
-        "/updchk/00000000-0000-0000-0000-000000000000/la%2Funcher"})
-        REQUIRE(parse_check_target(target).error() == RouteError::invalid);
-    REQUIRE(parse_check_target("/something").error() == RouteError::not_found);
+    REQUIRE(parse_check_target("/updchk/00000000-0000-0000-0000-000000000000/dlugosz/Launcher"));
+    for (const auto target : {"/updchk/", "/updchk/bad/dlugosz/launcher",
+        "/updchk/00000000-0000-0000-0000-000000000000/Launcher",
+        "/updchk/00000000-0000-0000-0000-000000000000//launcher",
+        "/updchk/00000000-0000-0000-0000-000000000000/1publisher/launcher",
+        "/updchk/00000000-0000-0000-0000-000000000000/d%C5%82ugosz/launcher",
+        "/updchk/00000000-0000-0000-0000-000000000000/dlugosz/1suite",
+        "/updchk/00000000-0000-0000-0000-000000000000/dlugosz/launcher/",
+        "/updchk/00000000-0000-0000-0000-000000000000/dlugosz/launcher?track=beta",
+        "/updchk/00000000-0000-0000-0000-000000000000/dlugosz/la%2Funcher",
+        "/updchk/00000000-0000-0000-0000-000000000000/sam/launcher?platform="}) {
+        CAPTURE(target);
+        const auto invalid = parse_check_target(target);
+        REQUIRE_FALSE(invalid);
+        REQUIRE(invalid.error() == RouteError::invalid);
+    }
+    for (const auto target : {"/something", "/updchk/00000000-0000-0000-0000-000000000000/Sam/Launcher"}) {
+        CAPTURE(target);
+        const auto missing = parse_check_target(target);
+        REQUIRE_FALSE(missing);
+        REQUIRE(missing.error() == RouteError::not_found);
+    }
 }
 
 TEST_CASE("Check targets accept a bounded list of canonical platform IDs", "[request]")
 {
-    constexpr std::string_view base = "/updchk/00000000-0000-0000-0000-000000000000/Launcher";
+    constexpr std::string_view base = "/updchk/00000000-0000-0000-0000-000000000000/dlugosz/Launcher";
     const auto selected = parse_check_target(std::format("{}?platform=windows-x64-avx2&platform=64bit_linux", base));
     REQUIRE(selected);
     REQUIRE(selected->installation_id == nil_uuid);
@@ -115,8 +129,8 @@ TEST_CASE("Check targets accept a bounded list of canonical platform IDs", "[req
         REQUIRE(invalid.error() == RouteError::invalid);
     }
     REQUIRE_FALSE(parse_check_target(std::format("{}?platform={}", base, std::string(65, 'p'))));
-    const auto boundary = std::format("/updchk/{}/{}?platform={}&platform={}", uuid_string(nil_uuid),
-                                      std::string(64, 's'), std::string(64, 'a'), std::string(63, 'b'));
+    const auto boundary = std::format("/updchk/{}/dlugosz/{}?platform={}&platform={}", uuid_string(nil_uuid),
+                                      std::string(64, 's'), std::string(64, 'a'), std::string(55, 'b'));
     REQUIRE(boundary.size() == 256);
     REQUIRE(parse_check_target(boundary));
     REQUIRE_FALSE(parse_check_target(std::format("{}b", boundary)));

@@ -35,22 +35,22 @@ See the [HTTPS and Atom protocol](docs/protocol.md) for the full check-in and fe
 
 | Request or outcome | Response and effects |
 | --- | --- |
-| `GET /updchk/<GUID>/<suite>` for a known suite | `200`, `application/atom+xml; charset=utf-8`, and `Cache-Control: no-store`. Record a contact even if the catalog content has not changed. An empty suite has a valid empty feed. |
+| `GET /updchk/<UUID>/dlugosz/<suite>` for a known suite | `200`, `application/atom+xml; charset=utf-8`, and `Cache-Control: no-store`. Record a contact even if the catalog content has not changed. An empty suite has a valid empty feed. |
 | Nil UUID on the same route | Same public feed and logging path. Increment a separate anonymous daily request count. |
 | Invalid UUID, invalid suite token, invalid or unsupported query parameter, percent-encoded target, or request body | `400`. A parser-level size violation can return `431` or close the connection if a valid response cannot be sent. |
-| Valid syntax with unknown suite or route | `404`. |
+| Valid syntax with an unsupported publisher, unknown suite, or unknown route | `404`. |
 | Unsupported method on the check route | `405` with `Allow: GET`. A HEAD response has no body. |
 | Admission full, expired queued job, or transient persistence failure | `503` with `Retry-After: 30` as the initial default. No feed is returned. |
 | Loopback `GET /healthz` | `200` when initialized and accepting work, otherwise `503`. Include active catalog revision and a coarse reload result for deployment checks. No census side effects or identifiers. |
 
 Accept UUID text in 8-4-4-4-12 hexadecimal form, with hexadecimal case ignored. Treat the ID as 16 opaque bytes regardless of version or variant, and use lowercase text in the contact log. Reserve the all-zero Nil UUID for anonymous contacts. A UUIDv8 may use its first eight hex digits as a machine tag, such as `00000001`. The census and catalog targeting both use the full UUID.
 
-Suite IDs are ASCII tokens of 1–64 characters, beginning with a letter and continuing with letters, digits, underscores, or hyphens. ASCII case is ignored and the canonical catalog ID is lowercase. Thus `/updchk/00000000-0000-0000-0000-000000000000/Launcher` selects `launcher`. Require exactly the two path segments after the prefix.
+Publisher and suite IDs are ASCII tokens of 1–64 characters, beginning with a letter and continuing with letters, digits, underscores, or hyphens. ASCII case is ignored and canonical IDs are lowercase. The daemon validates the publisher at the HTTP boundary and serves `dlugosz`. The request `/updchk/00000000-0000-0000-0000-000000000000/Dlugosz/Launcher` selects suite `launcher`. Require exactly three path segments after the prefix.
 
 The optional query consists of one or more `platform=ID` parameters joined by `&`. IDs use the catalog's canonical lowercase ASCII spelling. They are 1–64 characters, begin with a letter or digit, and can contain letters, digits, underscores, and hyphens. The target limit applies to the path and query together, with a default of 256 bytes.
 
 ```http
-GET /updchk/<UUID>/Launcher?platform=windows-x64-avx2&platform=windows-x64
+GET /updchk/<UUID>/dlugosz/Launcher?platform=windows-x64-avx2&platform=windows-x64
 ```
 
 An unfiltered request receives the full suite feed. A filtered request includes artifacts with a matching platform ID and all `any` artifacts. A valid unknown ID can match just the `any` artifacts, and a known suite with no eligible artifacts returns a valid empty feed. Filtered checks count by UUID and suite, including checks with an empty result. Clients select the build and track, prefer compatible variants in their own order, and check any required capabilities before installing.

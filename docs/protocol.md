@@ -8,22 +8,22 @@ The update host serves two things over HTTPS. It proxies check-ins to the Shared
 ## Check for updates
 
 ```http
-GET /updchk/00000000-0000-0000-0000-000000000000/launcher HTTP/1.1
+GET /updchk/00000000-0000-0000-0000-000000000000/dlugosz/launcher HTTP/1.1
 Host: updates.example.invalid
 Accept: application/atom+xml
 Cache-Control: no-cache, no-store
 ```
 
-- Use exactly two path segments after `/updchk/`. The installation identifier is a UUID in `8-4-4-4-12` hex form. The daemon treats all 16 bytes as opaque, accepts either hex case, and reserves the all-zero Nil UUID for anonymous checks. Use the whole UUID when targeting an installation. A machine tag embedded in a UUID is part of the identifier.
-- A suite ID is 1–64 ASCII characters, begins with a letter, and continues with letters, digits, `_`, or `-`. The URL accepts either letter case. The feed returns the canonical lowercase suite ID. The `/updchk/` prefix is case-sensitive.
+- Use exactly three path segments after `/updchk/`, in the order installation UUID, publisher, suite. The UUID is in `8-4-4-4-12` hex form. The daemon treats all 16 bytes as opaque, accepts either hex case, and reserves the all-zero Nil UUID for anonymous checks. Use the whole UUID when targeting an installation. A machine tag embedded in a UUID is part of the identifier.
+- Publisher and suite IDs are 1–64 ASCII characters, begin with a letter, and continue with letters, digits, `_`, or `-`. The URL accepts either letter case. Use `dlugosz` for the supported publisher. The feed returns the canonical lowercase suite ID. The `/updchk/` prefix is case-sensitive.
 - To receive selected platforms, append `?platform=windows-x64-avx2&platform=windows-x64`. Each value is a lowercase catalog identifier (1–64 characters, starts with an ASCII letter or digit, and otherwise allows lowercase letters, digits, `_`, and `-`). The result contains the matching platforms and `any`. Query order carries no preference. With no query, the daemon returns all platforms. The Windows client uses the unfiltered request and applies its platform preference locally.
 - Use the literal path and query with no percent escapes or fragment. The path and query together are limited to 256 bytes by default. The HTTP/1.1 request needs one nonempty `Host` header. Send the GET without a body, transfer encoding, or an `Expect` header.
 
 | Result | Interpretation |
 | --- | --- |
 | `200` with `Content-Type: application/atom+xml; charset=utf-8` | Complete feed for the suite. A known suite can yield zero entries, including when the requested platforms have no eligible artifacts. |
-| `400` | Malformed request, target, UUID, suite, or query, or a forbidden request body. |
-| `404` | Unknown route or unknown suite. |
+| `400` | Malformed request, target, UUID, publisher, suite, or query, or a forbidden request body. |
+| `404` | Unknown route, unsupported publisher, or unknown suite. |
 | `405` with `Allow: GET` | Unsupported method on a well-framed request. A HEAD response has no body. |
 | `431` or connection closure | Header limit, idle timeout, or another failure at the HTTP connection level. |
 | `503` with `Retry-After: 30` | Busy, queued request expired, or the daemon could not complete the check. Retry later. The proxy can return its own errors if the daemon is unavailable. |

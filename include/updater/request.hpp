@@ -39,6 +39,7 @@ struct RequestContext {
 };
 
 enum class RouteError { invalid, not_found };
+inline constexpr std::string_view check_publisher = "dlugosz";
 [[nodiscard]] std::expected<CheckRequest, RouteError> parse_check_target(std::string_view target);
 
 enum class Outcome { ok, not_found, unavailable };

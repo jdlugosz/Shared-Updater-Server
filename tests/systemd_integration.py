@@ -5,6 +5,7 @@
 """Root-only, isolated service acceptance on VPS Local; never modifies the live Caddy service."""
 import argparse
 import concurrent.futures
+from contextlib import closing
 import http.client
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import socket
 import sqlite3
 import subprocess
 import tempfile
+import threading
 import time
 
 from server_integration import Fixture, ID, request, wait_for
@@ -27,13 +29,93 @@ def properties(unit):
     return dict(line.split("=", 1) for line in result.stdout.splitlines())
 
 
+def select_binary(link, binary):
+    pending = link.with_suffix(".new")
+    pending.symlink_to(binary)
+    pending.replace(link)
+
+
+def rehearse_upgrade(unit, fixture, link, previous, candidate, previous_publisher):
+    candidate_publisher = "dlugosz"
+
+    def ready(binary, publisher):
+        wait_for(lambda: fixture.health()["ready"], f"readiness for {binary.name}")
+        assert fixture.health()["revision"] == "accepted"
+        pid = int(properties(unit)["MainPID"])
+        assert Path(f"/proc/{pid}/exe").resolve(strict=True) == binary
+        assert request(fixture.port, publisher=publisher)[0] == 200
+        if previous_publisher is None:
+            wrong_publisher = candidate_publisher if publisher is None else None
+            assert request(fixture.port, publisher=wrong_publisher)[0] == 400
+        return pid
+
+    def census():
+        with closing(fixture.database()) as database:
+            return database.execute("""SELECT suite_id, installation_id, first_seen_s
+FROM installation ORDER BY suite_id, installation_id""").fetchall()
+
+    def probe(stop, old_publisher, new_publisher):
+        failures = 0
+        while not stop.is_set():
+            try:
+                status = request(fixture.port, publisher=old_publisher)[0]
+                if status == 400 and new_publisher != old_publisher:
+                    status = request(fixture.port, publisher=new_publisher)[0]
+                failures += status != 200
+            except (OSError, http.client.HTTPException):
+                failures += 1
+            stop.wait(0.02)
+        return failures
+
+    # Verify that both builds accept the same configuration before switching.
+    for binary in (previous, candidate):
+        command(str(binary), "--config", str(fixture.config), "--check-config")
+    preserved = census()
+    assert preserved
+    select_binary(link, previous)
+    command("systemctl", "start", unit)
+    current_publisher = previous_publisher
+    pid = ready(previous, current_publisher)
+    for operation, binary, publisher in (("Upgrade", candidate, candidate_publisher),
+                                         ("Rollback", previous, previous_publisher)):
+        select_binary(link, binary)
+        assert int(properties(unit)["MainPID"]) == pid
+        assert request(fixture.port, publisher=current_publisher)[0] == 200
+        stop = threading.Event()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            requests = pool.submit(probe, stop, current_publisher, publisher)
+            start = time.monotonic()
+            try:
+                command("systemctl", "restart", unit)
+                current = ready(binary, publisher)
+                elapsed = time.monotonic() - start
+            finally:
+                stop.set()
+            failures = requests.result(timeout=5)
+        assert current != pid
+        assert census() == preserved
+        pid = current
+        current_publisher = publisher
+        print(f"{operation} passed in {elapsed:.3f}s, {failures} unsuccessful check-in probes during restart")
+    command("systemctl", "stop", unit)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", required=True)
+    parser.add_argument("--previous-server", help="Older build for the upgrade and rollback rehearsal")
+    parser.add_argument("--previous-uses-legacy-route", action="store_true",
+                        help="The previous build expects /updchk/<uuid>/<suite>")
     parser.add_argument("--unit-template", required=True)
     args = parser.parse_args()
     assert os.geteuid() == 0, "Run as root"
     assert socket.gethostname().split(".")[0] == "vps-stage", "This test is confined to VPS Local"
+    candidate = Path(args.server).resolve(strict=True)
+    previous = Path(args.previous_server).resolve(strict=True) if args.previous_server else None
+    if args.previous_uses_legacy_route and not previous:
+        parser.error("--previous-uses-legacy-route requires --previous-server")
+    if previous and previous.samefile(candidate):
+        parser.error("--previous-server must be a separate executable")
     root = Path(tempfile.mkdtemp(prefix="shared-updater-systemd-", dir="/run"))
     root.chmod(0o755)  # The dynamic service user must read only the synthetic catalog/config.
     fixture = Fixture(root, args.server,
@@ -51,10 +133,13 @@ def main():
         'state_dir = "state"', f'state_dir = "{fixture.state}"').replace(
         'log_dir = "logs"', f'log_dir = "{fixture.logs}"')
     fixture.config.write_text(configuration)
+    active = root / "server"
+    if previous:
+        select_binary(active, candidate)
     template = Path(args.unit_template).read_text()
     template = template.replace(
         "ExecStart=/usr/local/libexec/shared-updater-server --config /etc/shared-updater-server/server.toml",
-        f'ExecStart={args.server} --config {fixture.config}').replace(
+        f'ExecStart={active if previous else candidate} --config {fixture.config}').replace(
         "StateDirectory=shared-updater-server", f"StateDirectory={name}").replace(
         "LogsDirectory=shared-updater-server", f"LogsDirectory={name}").replace(
         "WatchdogSec=30s", "WatchdogSec=1s").replace(
@@ -80,10 +165,12 @@ def main():
         command("systemctl", "reload", unit)
         assert fixture.health()["revision"] == "accepted"
         assert fixture.health()["reload"] == "accepted"
+        assert int(properties(unit)["MainPID"]) == first_pid
         fixture.write_catalog("invalid", invalid=True)
         command("systemctl", "reload", unit)
         assert fixture.health()["revision"] == "accepted"
         assert fixture.health()["reload"] == "rejected"
+        assert int(properties(unit)["MainPID"]) == first_pid
         assert request(fixture.port)[0] == 200
         fixture.write_catalog("accepted")  # The next restart must see the last accepted input.
         assert (fixture.state.stat().st_mode & 0o077) == 0
@@ -132,6 +219,9 @@ def main():
             assert restored.execute("SELECT count(*) FROM installation").fetchone()[0] == 1
         command("systemctl", "stop", unit)
         assert properties(unit)["ActiveState"] == "inactive"
+        if previous:
+            previous_publisher = None if args.previous_uses_legacy_route else "dlugosz"
+            rehearse_upgrade(unit, fixture, active, previous, candidate, previous_publisher)
         failed = False
         print("systemd readiness, idle watchdog, reload, watchdog restart, shutdown, and backup restore passed")
     finally:
