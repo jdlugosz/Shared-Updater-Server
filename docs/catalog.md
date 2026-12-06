@@ -58,6 +58,23 @@ revision. If activation fails, it restores the previous selection and verifies
 the running revision. The source commit identifies the exported files. The
 catalog revision identifies the snapshot returned in the feed.
 
+## Versioned Information pages
+
+Use the renderer and templates from the current Shared Updater Server `main`
+checkout. Caddy serves the generated HTML directly from the downloads tree,
+so these publishing changes can go live while the daemon stays on its deployed
+release.
+
+For a new Launcher or Shared Updater Client build, add the Information page to
+[the page data](../tools/download-pages/pages.json). Keep download links and
+installation directions in `body`. Put the paragraphs or list that describe
+what changed in `release_notes`. The renderer gives those notes their own
+**Release Notes** heading. Place `<!-- release-notes -->` on a line in `body`
+to position the section. Without a marker, the section follows the page body.
+
+Run `python3 tools/render_download_pages.py --catalog-dir CATALOG_SNAPSHOT --output PREVIEW_DIRECTORY`
+and publish the generated versioned `index.html` at the build's `about_url`.
+
 ## Live reload
 
 On reload, a separate loader reads and validates a complete candidate while

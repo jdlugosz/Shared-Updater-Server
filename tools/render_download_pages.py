@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 
 PAGES = Path(__file__).with_name("download-pages")
+RELEASE_NOTES_MARKER = "<!-- release-notes -->"
 TRACKS = ("release", "beta", "development")
 TRACK_COPY = {
     "release": "Recommended for everyday use.",
@@ -104,6 +105,17 @@ def monitored_update(path, about_paths):
     )
 
 
+def release_notes_section(notes):
+    if not notes:
+        return ""
+    return "\n".join((
+        '<section aria-labelledby="release-notes">',
+        '  <h2 id="release-notes">Release Notes</h2>',
+        *("  " + line if line else "" for line in notes),
+        "</section>",
+    ))
+
+
 def render(directory, output):
     about_paths, tracks = catalog_view(directory)
     template = Template((PAGES / "index.html.in").read_text(encoding="utf-8"))
@@ -115,6 +127,11 @@ def render(directory, output):
                 or parts[-1] != "index.html" or ".." in parts):
             raise ValueError(f"invalid public page path: {path}")
         content = "\n".join(page["body"])
+        notes = release_notes_section(page.get("release_notes"))
+        if RELEASE_NOTES_MARKER in content:
+            content = content.replace(RELEASE_NOTES_MARKER, notes)
+        elif notes:
+            content = f"{content}\n\n{notes}" if content else notes
         if "<!-- launcher-tracks -->" in content:
             content = content.replace("<!-- launcher-tracks -->", launcher_tracks(tracks))
         if "<!-- updater-download -->" in content:
