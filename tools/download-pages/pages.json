@@ -465,6 +465,23 @@
       "<p><a href=\"../\">Shared Updater Client information</a></p>"
     ]
   },
+  "shared-updater/1.2.0.0/index.html": {
+    "heading": "Shared Updater Client 1.2.0.0",
+    "release_notes": [
+      "<ul>",
+      "  <li>Launcher and other Długosz applications can use the shared Client through publisher and suite IDs. Existing Launcher installations can upgrade their Client before upgrading Launcher.</li>",
+      "  <li>Revealing Updater Client packages selects the relevant version and scrolls to its section.</li>",
+      "  <li>The app’s icon appears beside its installed version when artwork is available.</li>",
+      "</ul>"
+    ],
+    "body": [
+      "<p>Release for Windows x64, signed with the Długosz Certum code-signing certificate.</p>",
+      "<!-- release-notes -->",
+      "<p><a href=\"SharedUpdaterClient-Setup-1.2.0.0-win-x64.exe\">Download Shared Updater Client Setup</a></p>",
+      "<p><a href=\"SharedUpdaterClient-1.2.0.0-win-x64.zip\">Download the installer archive</a> · <a href=\"SharedUpdaterClient-1.2.0.0-win-x64.zip.sig\">Detached archive signature</a></p>",
+      "<p><a href=\"../\">Shared Updater Client information</a></p>"
+    ]
+  },
   "shared-updater/index.html": {
     "heading": "Shared Updater Client",
     "title": "Shared Updater Client | Długosz",
