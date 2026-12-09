@@ -475,10 +475,25 @@
       "</ul>"
     ],
     "body": [
+      "<p>This release has been withdrawn. <a href=\"../1.2.1.0/\">Get Shared Updater Client 1.2.1.0</a> for support for the new Launcher package format.</p>",
+      "<!-- release-notes -->",
+      "<p><a href=\"../\">Shared Updater Client information</a></p>"
+    ]
+  },
+  "shared-updater/1.2.1.0/index.html": {
+    "heading": "Shared Updater Client 1.2.1.0",
+    "release_notes": [
+      "<ul>",
+      "  <li>Installs Launcher packages that have independent package and executable versions.</li>",
+      "  <li>Tracks companion and documentation updates even when Launcher.exe stays the same. Archive Revert restores the previous verified package.</li>",
+      "  <li>Retains the current signed Launcher download and its predecessor for recovery.</li>",
+      "</ul>"
+    ],
+    "body": [
       "<p>Release for Windows x64, signed with the Długosz Certum code-signing certificate.</p>",
       "<!-- release-notes -->",
-      "<p><a href=\"SharedUpdaterClient-Setup-1.2.0.0-win-x64.exe\">Download Shared Updater Client Setup</a></p>",
-      "<p><a href=\"SharedUpdaterClient-1.2.0.0-win-x64.zip\">Download the installer archive</a> · <a href=\"SharedUpdaterClient-1.2.0.0-win-x64.zip.sig\">Detached archive signature</a></p>",
+      "<p><a href=\"SharedUpdaterClient-Setup-1.2.1.0-win-x64.exe\">Download Shared Updater Client Setup</a></p>",
+      "<p><a href=\"SharedUpdaterClient-1.2.1.0-win-x64.zip\">Download the installer archive</a> · <a href=\"SharedUpdaterClient-1.2.1.0-win-x64.zip.sig\">Detached archive signature</a></p>",
       "<p><a href=\"../\">Shared Updater Client information</a></p>"
     ]
   },
